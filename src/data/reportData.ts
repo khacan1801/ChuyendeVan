@@ -677,6 +677,11 @@ export const CHARACTERS: CharacterDossier[] = [
       'Bị điên thật sau cú sốc chiến trường, trở thành hình ảnh phơi bày chấn thương tâm lý nặng nề do chiến tranh.',
     keyInsight:
       'Thay đổi này làm giảm tầng tâm lý chuộc lỗi của văn học nhưng tạo sự thương cảm nhanh hơn trên màn ảnh.',
+    image: MEDIA_ASSETS.soldierTrenchStand.src,
+    imageAlt: MEDIA_ASSETS.soldierTrenchStand.alt,
+    imageCaption: 'Hình ảnh chiến sĩ Tiểu đội 1 dưới giao thông hào Thành cổ.',
+    imagePosition: 'object-top',
+    imageAspect: 'portrait',
   },
   {
     id: 'binh',
@@ -689,6 +694,11 @@ export const CHARACTERS: CharacterDossier[] = [
       'Đổi quê sang Sài Gòn. Cảnh hy sinh diễn ra nhanh, không kịp trăn trối nên một số nhà phê bình nhận xét nhân vật chưa đủ chiều sâu.',
     keyInsight:
       'Chi tiết này cho thấy sự đánh đổi khó tránh khi rút gọn cuốn sách 332 trang vào 124 phút chiếu rạp.',
+    image: MEDIA_ASSETS.soldierBunkerWrite.src,
+    imageAlt: MEDIA_ASSETS.soldierBunkerWrite.alt,
+    imageCaption: 'Khoảnh khắc bình yên của người lính bên cuốn sổ tay trong hầm trú ẩn.',
+    imagePosition: 'object-top',
+    imageAspect: 'landscape',
   },
   {
     id: 'hai',
@@ -700,6 +710,11 @@ export const CHARACTERS: CharacterDossier[] = [
       'Đổi quê sang Quảng Nam. Diễn viên Nguyễn Hùng cũng là tác giả kiêm ca sĩ của ca khúc đồng hành “Còn gì đẹp hơn”.',
     keyInsight:
       'Sự thay đổi quê quán mở rộng nét đại diện vùng miền của bảy chiến sĩ cùng hội tụ tại Quảng Trị.',
+    image: MEDIA_ASSETS.soldierSmileHat.src,
+    imageAlt: MEDIA_ASSETS.soldierSmileHat.alt,
+    imageCaption: 'Nụ cười lạc quan của người lính trẻ dưới mũ tai bèo.',
+    imagePosition: 'object-top',
+    imageAspect: 'portrait',
   },
   {
     id: 'tu-tan',
@@ -729,6 +744,11 @@ export const CHARACTERS: CharacterDossier[] = [
       'Phần hậu danh đề cho thấy Hồng cùng mẹ Cường (bà Vân) thăm mộ con, còn mẹ Quang (bà Kiều) thăm mộ Quang.',
     keyInsight:
       'Đây là hình tượng xúc động bậc nhất về nỗi đau chung của người mẹ và ước vọng hòa hợp dân tộc.',
+    image: MEDIA_ASSETS.cuongHongClose.src,
+    imageAlt: MEDIA_ASSETS.cuongHongClose.alt,
+    imageCaption: 'Khoảnh khắc lắng đọng cuối phim gợi nhắc tình thân và nỗi đau hai phía.',
+    imagePosition: 'object-center',
+    imageAspect: 'landscape',
   },
 ];
 
