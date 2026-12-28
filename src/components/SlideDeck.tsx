@@ -18,6 +18,7 @@ import {
   type ThemeId,
 } from '../data/reportData';
 import { AtmosphereCanvas } from './AtmosphereCanvas';
+import { AdaptationDiagram, CinemaStamp, FilmStrip, TicketBadge } from './CinemaDecor';
 import { ComparisonSlide } from './ComparisonSlide';
 import { FrameworkSlide } from './FrameworkSlide';
 import { MiniQuizStage } from './MiniQuizStage';
@@ -209,16 +210,20 @@ export function SlideDeck({
       /* 01: Cinematic Cover */
       case 0:
         return (
-          <div className="grid h-full min-h-[540px] items-center gap-10 lg:grid-cols-12">
+          <div className="flex h-full min-h-[540px] flex-col justify-between gap-6">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="flex flex-col items-start justify-center text-left lg:col-span-7">
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.05, ease: EASE_CINEMA }}
-                className="font-mono text-sm tracking-[0.14em] uppercase text-[var(--muted)] sm:text-base"
-              >
-                {groupInfo.school} · Lớp {groupInfo.className} · {groupInfo.team} · {groupInfo.schoolYear}
-              </motion.p>
+              <div className="flex flex-wrap items-center gap-3">
+                <motion.p
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.05, ease: EASE_CINEMA }}
+                  className="font-mono text-sm tracking-[0.14em] uppercase text-[var(--muted)] sm:text-base"
+                >
+                  {groupInfo.school} · Lớp {groupInfo.className} · {groupInfo.team} · {groupInfo.schoolYear}
+                </motion.p>
+                <CinemaStamp label="81 NGÀY ĐÊM" sublabel="THÀNH CỔ · 1972" rotate={-4} tone="accent" />
+              </div>
 
               <motion.h1
                 initial={{ opacity: 0, y: 26, scale: 0.98 }}
@@ -247,10 +252,24 @@ export function SlideDeck({
               </motion.p>
 
               <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.48, ease: EASE_CINEMA }}
+                className="mt-6"
+              >
+                <TicketBadge
+                  leftLabel="KHỞI CHIẾU"
+                  leftValue="22/08/2025"
+                  rightLabel="THỜI LƯỢNG"
+                  rightValue="124 PHÚT"
+                />
+              </motion.div>
+
+              <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.56, ease: EASE_CINEMA }}
-                className="mt-9 flex flex-wrap items-center gap-4"
+                className="mt-7 flex flex-wrap items-center gap-4"
               >
                 <button
                   type="button"
@@ -274,7 +293,7 @@ export function SlideDeck({
               initial={{ opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2, ease: EASE_CINEMA }}
-              className="mx-auto w-full max-w-[360px] lg:col-span-5 lg:max-w-[390px]"
+              className="relative mx-auto w-full max-w-[340px] lg:col-span-5 lg:max-w-[360px]"
             >
               <div className="overflow-hidden border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl">
                 <img
@@ -284,10 +303,19 @@ export function SlideDeck({
                   className="cinema-ken-burns aspect-[2/3] w-full object-cover object-center"
                 />
               </div>
+              <CinemaStamp
+                label="BÔNG SEN VÀNG"
+                sublabel="LIÊN HOAN PHIM 24"
+                rotate={7}
+                tone="gold"
+                className="absolute -right-4 bottom-8 shadow-lg"
+              />
               <figcaption className="mt-2.5 text-center text-xs text-[var(--muted)]">
                 Áp phích chính thức phim “Mưa đỏ” (2025)
               </figcaption>
             </motion.figure>
+          </div>
+          <FilmStrip className="-mx-2 sm:-mx-4" />
           </div>
         );
 
@@ -421,6 +449,7 @@ export function SlideDeck({
                 </motion.div>
               ))}
             </div>
+            <AdaptationDiagram />
           </div>
         );
 
