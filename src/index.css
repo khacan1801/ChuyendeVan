@@ -255,9 +255,126 @@
   animation: rainDrift 5.5s linear infinite;
 }
 
+/* -------------------------------------------------------------------------- */
+/* Cinematic Atmosphere, Film Grain, Vignette & Motion Effects                */
+/* -------------------------------------------------------------------------- */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.065) translate3d(-0.6%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.cinema-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes filmGrainShift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 1%); }
+  40% { transform: translate(1%, -2%); }
+  60% { transform: translate(-1%, 2%); }
+  80% { transform: translate(2%, -1%); }
+}
+
+.film-grain {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 245, 230, 0.045) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(0, 0, 0, 0.05) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  background-position: 0 0, 1.5px 1.5px;
+  opacity: 0.55;
+  animation: filmGrainShift 0.9s steps(3) infinite;
+}
+
+.cinema-vignette {
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 85% 78% at 50% 48%,
+    transparent 45%,
+    rgba(0, 0, 0, 0.28) 82%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+[data-theme="archive"] .cinema-vignette,
+[data-theme="academic"] .cinema-vignette {
+  background: radial-gradient(
+    ellipse 90% 85% at 50% 45%,
+    transparent 62%,
+    rgba(28, 25, 23, 0.08) 100%
+  );
+}
+
+@keyframes spotlightBreath {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+.cinema-spotlight {
+  pointer-events: none;
+  position: absolute;
+  top: 38%;
+  left: 52%;
+  width: min(82vw, 960px);
+  height: min(68vh, 620px);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 18%, transparent) 0%,
+    color-mix(in srgb, var(--accent-secondary) 8%, transparent) 42%,
+    transparent 72%
+  );
+  filter: blur(42px);
+  animation: spotlightBreath 9s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  50% {
+    text-shadow: 0 0 42px color-mix(in srgb, var(--accent) 42%, transparent);
+  }
+}
+
+.cinema-title-glow {
+  animation: titleGlow 5s ease-in-out infinite;
+}
+
+@keyframes glowRulePulse {
+  0%, 100% {
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 85%, transparent);
+  }
+}
+
+.cinema-glow-rule {
+  animation: glowRulePulse 3.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide-enter,
-  .rain-drift {
+  .rain-drift,
+  .cinema-ken-burns,
+  .film-grain,
+  .cinema-spotlight,
+  .cinema-title-glow,
+  .cinema-glow-rule {
     animation: none !important;
   }
   html {
