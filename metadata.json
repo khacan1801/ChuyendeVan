@@ -1,0 +1,6 @@
+{
+  "name": "Mưa Đỏ — Báo cáo Chuyển thể Văn học",
+  "description": "Trang trình chiếu thuyết trình và báo cáo nghiên cứu khoa học tương tác về quá trình chuyển thể tiểu thuyết Mưa Đỏ (Chu Lai, 2016) sang phim điện ảnh (Đặng Thái Huyền, 2025).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

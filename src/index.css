@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Curated Vietnamese Editorial & Heritage Font Pairings */
+:root,
+[data-font="cinema"] {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-script: "Playfair Display", Georgia, serif;
+  --font-display-track: -0.015em;
+}
+
+[data-font="hanoipho"] {
+  --font-display: "Phudu", "Oswald", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-script: "Charm", "Dancing Script", cursive;
+  --font-display-track: 0.01em;
+}
+
+[data-font="radiant"] {
+  --font-display: "Big Shoulders Display", "Oswald", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-script: "Dancing Script", "Charm", cursive;
+  --font-display-track: 0.015em;
+}
+
+[data-font="campanile"] {
+  --font-display: "Yeseva One", "Playfair Display", Georgia, serif;
+  --font-sans: "Lora", Georgia, serif;
+  --font-script: "Charm", cursive;
+  --font-display-track: 0em;
+}
+
+[data-font="minhtu"] {
+  --font-display: "Chakra Petch", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-script: "Chakra Petch", system-ui, sans-serif;
+  --font-display-track: 0.01em;
+}
+
+[data-font="rebahan"] {
+  --font-display: "Phudu", "Big Shoulders Display", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-script: "Dancing Script", cursive;
+  --font-display-track: 0.025em;
+}
+
+[data-font="literary"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Source Serif 4", Georgia, serif;
+  --font-script: "Cormorant Garamond", Georgia, serif;
+  --font-display-track: -0.01em;
+}
+
+[data-font="art"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Lora", Georgia, serif;
+  --font-script: "Fraunces", Georgia, serif;
+  --font-display-track: -0.01em;
+}
+
+[data-font="epic"] {
+  --font-display: "Oswald", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-script: "Oswald", system-ui, sans-serif;
+  --font-display-track: 0.01em;
+}
+
+[data-font="custom"] {
+  --font-display: var(--font-custom-display, "Playfair Display"), Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-script: "Charm", "Dancing Script", cursive;
+  --font-display-track: 0em;
+}
+
+.hero-accent-script {
+  font-family: var(--font-script, var(--font-display));
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Four Curated Editorial Color Systems (60-30-10 & WCAG AA verified)         */
+/* -------------------------------------------------------------------------- */
+
+:root,
+[data-theme="cinema"] {
+  --canvas: #131110;
+  --surface: #1d1a18;
+  --surface-elevated: #25211e;
+  --ink: #f3ece1;
+  --ink-secondary: #d7ccbc;
+  --muted: #a69989;
+  --accent: #cc3a3e;
+  --accent-ink: #fdf6f5;
+  --accent-soft: rgba(204, 58, 62, 0.16);
+  --accent-secondary: #c99e67;
+  --border: rgba(243, 236, 225, 0.14);
+  --border-strong: rgba(243, 236, 225, 0.28);
+  --success: #5ba882;
+  --success-soft: rgba(91, 168, 130, 0.16);
+  --danger: #e06a67;
+  --danger-soft: rgba(224, 106, 103, 0.16);
+  --header-bg: rgba(19, 17, 16, 0.9);
+  --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.32);
+  color-scheme: dark;
+}
+
+[data-theme="archive"] {
+  --canvas: #f7f3eb;
+  --surface: #efe9dc;
+  --surface-elevated: #fcfaf5;
+  --ink: #1c1917;
+  --ink-secondary: #352f29;
+  --muted: #645b51;
+  --accent: #8c1d22;
+  --accent-ink: #fbf8f3;
+  --accent-soft: rgba(140, 29, 34, 0.1);
+  --accent-secondary: #7a5828;
+  --border: rgba(28, 25, 23, 0.14);
+  --border-strong: rgba(28, 25, 23, 0.28);
+  --success: #1d6a49;
+  --success-soft: rgba(29, 106, 73, 0.12);
+  --danger: #a62626;
+  --danger-soft: rgba(166, 38, 38, 0.1);
+  --header-bg: rgba(247, 243, 235, 0.92);
+  --shadow-subtle: 0 8px 24px rgba(28, 25, 23, 0.06);
+  color-scheme: light;
+}
+
+[data-theme="slate"] {
+  --canvas: #121a21;
+  --surface: #1b2630;
+  --surface-elevated: #22303c;
+  --ink: #edf2f4;
+  --ink-secondary: #ccd7de;
+  --muted: #93a7b4;
+  --accent: #d45d47;
+  --accent-ink: #fff8f5;
+  --accent-soft: rgba(212, 93, 71, 0.18);
+  --accent-secondary: #8db3c7;
+  --border: rgba(237, 242, 244, 0.14);
+  --border-strong: rgba(237, 242, 244, 0.28);
+  --success: #61b28c;
+  --success-soft: rgba(97, 178, 140, 0.16);
+  --danger: #e4746b;
+  --danger-soft: rgba(228, 116, 107, 0.16);
+  --header-bg: rgba(18, 26, 33, 0.92);
+  --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.34);
+  color-scheme: dark;
+}
+
+[data-theme="academic"] {
+  --canvas: #faf9f6;
+  --surface: #f1efe9;
+  --surface-elevated: #ffffff;
+  --ink: #142136;
+  --ink-secondary: #2a3a52;
+  --muted: #526074;
+  --accent: #9e1f24;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(158, 31, 36, 0.09);
+  --accent-secondary: #26466d;
+  --border: rgba(20, 33, 54, 0.13);
+  --border-strong: rgba(20, 33, 54, 0.28);
+  --success: #166544;
+  --success-soft: rgba(22, 101, 68, 0.1);
+  --danger: #a32024;
+  --danger-soft: rgba(163, 32, 36, 0.09);
+  --header-bg: rgba(250, 249, 246, 0.94);
+  --shadow-subtle: 0 6px 22px rgba(20, 33, 54, 0.06);
+  color-scheme: light;
+}
+
+/* Base layer resets & typography polish */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    margin: 0;
+    min-height: 100vh;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Editorial Drop Cap */
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.35rem;
+  font-weight: 600;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.55rem;
+  margin-top: 0.18rem;
+  color: var(--accent);
+}
+
+/* Smooth slide entrance (compositor properties only) */
+@keyframes slideReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-enter {
+  animation: slideReveal 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle diagonal rain ambiance SVG drift */
+@keyframes rainDrift {
+  from {
+    transform: translateY(-24px);
+  }
+  to {
+    transform: translateY(24px);
+  }
+}
+
+.rain-drift {
+  animation: rainDrift 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-enter,
+  .rain-drift {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom thin scrollbars inside report panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Clean Archival Print / Export PDF Styles                                   */
+/* -------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 15mm 16mm 15mm;
+  }
+
+  :root,
+  [data-theme="cinema"],
+  [data-theme="archive"],
+  [data-theme="slate"],
+  [data-theme="academic"] {
+    --canvas: #ffffff;
+    --surface: #f7f6f2;
+    --surface-elevated: #ffffff;
+    --ink: #161616;
+    --ink-secondary: #2e2e2e;
+    --muted: #555555;
+    --accent: #8c1d22;
+    --accent-ink: #ffffff;
+    --accent-soft: #f6eaea;
+    --accent-secondary: #5c4928;
+    --border: #d8d5ce;
+    --border-strong: #b4afa4;
+    --success: #1a5c3e;
+    --success-soft: #eaf4ee;
+    --danger: #8c1d22;
+    --danger-soft: #f6eaea;
+    --header-bg: #ffffff;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #161616 !important;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-section {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+    border-bottom: 1px solid #d8d5ce !important;
+  }
+
+  .report-toc-rail {
+    display: none !important;
+  }
+
+  .report-main-grid {
+    display: block !important;
+  }
+
+  .rain-drift {
+    animation: none !important;
+  }
+
+  table {
+    font-size: 9pt;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  figure img {
+    max-height: 260px;
+  }
+}
