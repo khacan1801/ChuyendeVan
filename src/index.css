@@ -367,6 +367,20 @@
   animation: glowRulePulse 3.6s ease-in-out infinite;
 }
 
+@keyframes filmScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.cinema-film-scroll {
+  animation: filmScroll 36s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide-enter,
   .rain-drift,
@@ -374,7 +388,8 @@
   .film-grain,
   .cinema-spotlight,
   .cinema-title-glow,
-  .cinema-glow-rule {
+  .cinema-glow-rule,
+  .cinema-film-scroll {
     animation: none !important;
   }
   html {
