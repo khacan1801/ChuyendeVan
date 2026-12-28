@@ -381,6 +381,28 @@
   will-change: transform;
 }
 
+/* 3D Cinema Stage Utilities */
+.stage-3d {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.depth-layer-1 {
+  transform: translateZ(24px);
+}
+
+.depth-layer-2 {
+  transform: translateZ(48px);
+}
+
+.depth-layer-3 {
+  transform: translateZ(72px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide-enter,
   .rain-drift,
@@ -391,6 +413,11 @@
   .cinema-glow-rule,
   .cinema-film-scroll {
     animation: none !important;
+  }
+  .depth-layer-1,
+  .depth-layer-2,
+  .depth-layer-3 {
+    transform: none !important;
   }
   html {
     scroll-behavior: auto;
