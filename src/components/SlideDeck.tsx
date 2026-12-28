@@ -226,7 +226,7 @@ export function SlideDeck({
                 transition={{ duration: 0.65, delay: 0.14, ease: EASE_CINEMA }}
                 className="mt-5 font-display text-7xl font-semibold tracking-tight text-[var(--ink)] leading-[0.94] sm:text-8xl lg:text-[7.5rem]"
               >
-                Mưa <span className="hero-accent-script italic text-[var(--accent)]">Đỏ</span>
+                Mưa <span className="hero-accent-script cinema-title-glow italic text-[var(--accent)]">Đỏ</span>
               </motion.h1>
 
               <motion.div
@@ -234,7 +234,7 @@ export function SlideDeck({
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.6, delay: 0.32, ease: EASE_CINEMA }}
                 style={{ transformOrigin: 'left center' }}
-                className="my-7 h-px w-28 bg-[var(--accent)]"
+                className="cinema-glow-rule my-7 h-px w-28 bg-[var(--accent)]"
               />
 
               <motion.p
@@ -276,12 +276,12 @@ export function SlideDeck({
               transition={{ duration: 0.7, delay: 0.2, ease: EASE_CINEMA }}
               className="mx-auto w-full max-w-[360px] lg:col-span-5 lg:max-w-[390px]"
             >
-              <div className="overflow-hidden border border-[var(--border-strong)] bg-[var(--surface)] shadow-xl">
+              <div className="overflow-hidden border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl">
                 <img
                   src={MEDIA_ASSETS.poster.src}
                   alt={MEDIA_ASSETS.poster.alt}
                   referrerPolicy="no-referrer"
-                  className="aspect-[2/3] w-full object-cover object-center"
+                  className="cinema-ken-burns aspect-[2/3] w-full object-cover object-center"
                 />
               </div>
               <figcaption className="mt-2.5 text-center text-xs text-[var(--muted)]">
@@ -1036,6 +1036,10 @@ export function SlideDeck({
           />
         )}
         <AtmosphereCanvas theme={theme} intensity={activeSlide === 0 ? 'hero' : 'subtle'} />
+
+        <div aria-hidden="true" className="cinema-spotlight" />
+        <div aria-hidden="true" className="cinema-vignette absolute inset-0" />
+        <div aria-hidden="true" className="film-grain absolute inset-0" />
 
         <div
           aria-hidden="true"
