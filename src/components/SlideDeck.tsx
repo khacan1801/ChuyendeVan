@@ -18,6 +18,7 @@ import {
   type ThemeId,
 } from '../data/reportData';
 import { AtmosphereCanvas } from './AtmosphereCanvas';
+import { Card3D } from './Card3D';
 import { AdaptationDiagram, CinemaStamp, FilmStrip, TicketBadge } from './CinemaDecor';
 import { ComparisonSlide } from './ComparisonSlide';
 import { FrameworkSlide } from './FrameworkSlide';
@@ -181,20 +182,26 @@ export function SlideDeck({
   const slideVariants = {
     enter: (dir: number) => ({
       opacity: 0,
-      x: dir > 0 ? 72 : -72,
-      scale: 0.968,
-      filter: 'blur(4px)',
+      x: dir > 0 ? 110 : -110,
+      z: -240,
+      rotateY: dir > 0 ? 22 : -22,
+      scale: 0.9,
+      filter: 'blur(3px)',
     }),
     center: {
       opacity: 1,
       x: 0,
+      z: 0,
+      rotateY: 0,
       scale: 1,
       filter: 'blur(0px)',
     },
     exit: (dir: number) => ({
       opacity: 0,
-      x: dir > 0 ? -64 : 64,
-      scale: 1.018,
+      x: dir > 0 ? -95 : 95,
+      z: -200,
+      rotateY: dir > 0 ? -18 : 18,
+      scale: 0.92,
       filter: 'blur(3px)',
     }),
   };
@@ -290,25 +297,25 @@ export function SlideDeck({
             </div>
 
             <motion.figure
-              initial={{ opacity: 0, scale: 0.96, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: EASE_CINEMA }}
+              initial={{ opacity: 0, scale: 0.92, rotateY: -16 }}
+              animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+              transition={{ duration: 0.75, delay: 0.2, ease: EASE_CINEMA }}
               className="relative mx-auto w-full max-w-[340px] lg:col-span-5 lg:max-w-[360px]"
             >
-              <div className="overflow-hidden border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl">
+              <Card3D maxTilt={14} className="overflow-hidden border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl">
                 <img
                   src={MEDIA_ASSETS.poster.src}
                   alt={MEDIA_ASSETS.poster.alt}
                   referrerPolicy="no-referrer"
                   className="cinema-ken-burns aspect-[2/3] w-full object-cover object-center"
                 />
-              </div>
+              </Card3D>
               <CinemaStamp
                 label="BÔNG SEN VÀNG"
                 sublabel="LIÊN HOAN PHIM 24"
                 rotate={7}
                 tone="gold"
-                className="absolute -right-4 bottom-8 shadow-lg"
+                className="depth-layer-2 absolute -right-4 bottom-8 shadow-lg"
               />
               <figcaption className="mt-2.5 text-center text-xs text-[var(--muted)]">
                 Áp phích chính thức phim “Mưa đỏ” (2025)
@@ -1114,7 +1121,7 @@ export function SlideDeck({
           {isFullscreen ? <Minimize2 className="h-5 w-5" /> : <Maximize2 className="h-5 w-5" />}
         </button>
 
-        <div className="relative z-10 min-h-[calc(100vh-225px)] px-6 py-10 sm:px-12 lg:px-20 lg:py-14">
+        <div className="stage-3d relative z-10 min-h-[calc(100vh-225px)] px-6 py-10 sm:px-12 lg:px-20 lg:py-14">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.section
               key={activeSlide}
@@ -1123,9 +1130,10 @@ export function SlideDeck({
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformStyle: 'preserve-3d' }}
               aria-live="polite"
-              className="h-full"
+              className="h-full will-change-transform"
             >
               {renderSlide()}
             </motion.section>
